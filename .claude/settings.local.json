@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(pkill:*)",
+      "Bash(lsof:*)",
+      "Bash(true)",
+      "Bash(node:*)",
+      "Bash(npx playwright:*)",
+      "Bash(ls:*)",
+      "Bash(kill:*)",
+      "Bash(mkdir:*)",
+      "Bash(curl:*)",
+      "Bash(grep:*)",
+      "Bash(/dev/null)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,67 @@
+fill in the players on the team page from the database. you can infer fields from ./old_site/cgi-bin/rosters.pl use player.fetch_players_byteam to get the data
+
+add a search capability for players. rosters.pl has a function called ShowFindPlayers that will provide clues. use player.search_players to get the data
+
+create a player detail page. look at ./old_site/cgi-bi/player_detail.pl for guidance on how to get the data and how it should work
+
+show real data on the draft pages. use ./old_site/modules/netfl_draft.pm, GetLiveDraftView for clues on the data source and format
+
+add the 'make draft selection' capability. look at ./old_site/cgi-bin/draft_player.pl for guidance. should make the pick and call the discord webhook to announce it
+
+create the boxscore functionality, showing detailed information from a game. look at ./old_site/boxscore.pl for guidance.
+
+create the submit lineup functionality. look at ./old_site/lineups.pl for guidance. be sure to use the same package functions in the database and format the data properly. it's complex, so show me a plan before you execute it.
+
+add admin override for the lineup functionality. by this, i mean that regular owners can only submit lineups for themselves, but admins should be able to edit the lineups of others, even after specific games have started. 
+
+create the draft list functionality. a user should be able to create, edit and delete multiple lists. they can assign any of their lists to any of their picks that haven't been made yet. look at ./old_site/cgi-bin/draft_list_assign.pl, draft_list_delete.pl, draft_list_editor.pl for guidance.
+
+create the trade functionality. look at ./old_site/cgi-bin/trade.pl for guidance. it's very complex, so show me your plan before executing it. you dont need to follow the exact old workflow, but generally an owner should:
+-pick a team to trade with
+-select the components of the trade for each party
+-have the ability to add private comments to the other party
+-send the trade
+-confirm, edit, reject an offer
+-confirmed trades should be announced to discord
+
+connect the standings to the database. look at ./old_site/cgi-bin/standings.pl for guidance on where the data comes from and the format the database returns.
+
+create the rules page. this can be mostly literal text. look at ./old_site/cgi-bin/rules.pl for the text. 
+
+create the free agent transaction pages. look at ./old_site/cgi-bin/fa_trans.pl for guidance. these are complex, so show me your plan and execute this step by step.
+
+create the league admin page. it should have owner add/remote/edit capability, owner password reset, free agency open/close, trading open/close, add/edit/remove news from the home page. look at ./old_site/cgi-bin/league_admin.pl for guidance. there is much extraneous functionality there, so just start with what i gave you.
+
+create draft admin capability. draft pick reset, draft open/close, add a full year of picks, set pick time information, draft order for a given year where picks haven' been made yet.
+
+create a scoring admin page. this will be a stub for now.
+
+create a logging capability. there should be a log viewer. then add logging to transaction submission, user login, lineup submission, draft pick execution, and admin function usage. 
+
+create a reports page. we will want reports for:
+    best players by position (see ./old_site/cgi-bin/reports.pl for guidance)
+    best free agents by position
+    team offense
+    team defense
+    detailed offensive line ratings (see ./old_site/cgi-bin/report_blocking_by_team.pl and report_blocking_by_week.pl)
+
+create the schedule pages. there should be a "by week" view and a "by team" view. see ./old_site/cgi-bin/schedules.pl for guidance. for games that have already happened, show the result. 
+
+add protected list functionality. this is a modification to a team's roster page. the owner can check or uncheck each player they will be protecting. there's no validation - they can select any number. this shows up as highlighted/unhighlighted to other owners. the ability to mark players protected or not should be a league admin switch, from the admin page. see ./old_site/cg-bin/protected.pl for some hints on format and database functions.
+
+add an NFL team page, showing the roster for an NFL team. the NFL teams should be a in a drop down box, and the page updates based on the selected team. all of this data should come from the database. see ./old_site/cgi-bin/nfl_roster.pl for hints.
+
+add a player edit capability. it should only be visible to admin owners, as an edit link next to players in team rosters (netfl or NFL or search results). see ./old_site/cgi-bin/player_edit.pl and player_edit_save.pl for guidance.
+
+create a player stat detail popup. it will be accessed by clicking on the netppg wherever a player shows up on the site. see ./old_site/cgi-bin/player_stats.pl and player_stats_popup.pl for guidance.
+
+create a pick em page. this lets the owner pick the winners of upcoming nfl and netfl games. look at ./old_site/cgi-bin/pickem.pl for guidance.
+
+create owner login capability. 
+
+create unit tests for the site. i'm not looking for ultra code coverage, but it should be a good set of smoke tests.
+
+update the team page to get owner information from the database. look at ./old_site/cgi-bin/rosters.pl for guidance. 
+
+create a team draft view, where you can see all the players an owner took in any particular draft. the year and team should be selectable and it should show all of the picks they made that year. see ./old_site/cgi-bin/team_draft.pl for guidance.
+

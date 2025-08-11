@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NetFL Custom Styles */
+:root {
+  --netfl-primary: #1e40af;
+  --netfl-secondary: #059669;
+  --netfl-accent: #dc2626;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.netfl-primary {
+  color: var(--netfl-primary);
+}
+
+.netfl-bg-primary {
+  background-color: var(--netfl-primary);
+}
